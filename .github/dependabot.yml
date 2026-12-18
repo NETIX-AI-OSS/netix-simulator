@@ -1,7 +1,6 @@
 version: 2
 updates:
-  # GitHub Actions are pinned to commit SHAs with the version in a trailing comment; Dependabot
-  # updates both (CI-03).
+  # Actions are pinned to commit SHAs with the release tag as a comment; Dependabot updates both (CI-03).
   - package-ecosystem: github-actions
     directories:
       - "/"
