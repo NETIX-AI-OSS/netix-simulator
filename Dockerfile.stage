@@ -1,9 +1,9 @@
-FROM rust:1-slim AS build
+FROM rust:1-slim@sha256:996ea1f6b13cbc7c6af06cca5e109a178aadc9717bfcd58ca64240f9bbc15e7c AS build
 RUN apt-get update && apt-get install -y --no-install-recommends pkg-config libssl-dev git ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY . .
 RUN cargo build --locked --release --bin simulator
-FROM debian:stable-slim
+FROM debian:stable-slim@sha256:a64d9dbf633e2a2503afac76be521dc25d9b5765150b30d31a3914d4ae969cab
 RUN useradd -u 65532 -m sim
 COPY --from=build /src/target/release/simulator /usr/local/bin/simulator
 USER sim

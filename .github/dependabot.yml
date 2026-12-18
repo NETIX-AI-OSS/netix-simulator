@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # GitHub Actions are pinned to commit SHAs with the version in a trailing comment; Dependabot
+  # updates both (CI-03).
+  - package-ecosystem: github-actions
+    directories:
+      - "/"
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+  # Dockerfile base images are pinned by digest; Dependabot moves tag and digest together (CI-03).
+  - package-ecosystem: docker
+    directories:
+      - "/"
+    schedule:
+      interval: weekly
