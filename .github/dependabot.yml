@@ -1,17 +1,24 @@
 version: 2
 updates:
   # Actions are pinned to commit SHAs with the release tag as a comment; Dependabot updates both (CI-03).
-  - package-ecosystem: github-actions
-    directories:
-      - "/"
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: weekly
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
     groups:
       github-actions:
         patterns: ["*"]
   # Dockerfile base images are pinned by digest; Dependabot moves tag and digest together (CI-03).
-  - package-ecosystem: docker
-    directories:
-      - "/"
+  - package-ecosystem: "docker"
+    directory: "/"
     schedule:
-      interval: weekly
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    groups:
+      docker:
+        patterns: ["*"]
