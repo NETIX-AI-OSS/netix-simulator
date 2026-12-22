@@ -945,7 +945,7 @@ dependencies = [
  "anstream",
  "anstyle",
  "env_filter",
- "jiff",
+ "jiff 0.2.28",
  "log",
 ]
 
@@ -1192,6 +1192,15 @@ dependencies = [
  "rand_core 0.10.1",
  "wasip2",
  "wasip3",
+]
+
+[[package]]
+name = "granit-parser"
+version = "3.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c0c9c8d86604ffb2ea33fd74af1c56902afeabd6570996f27088cd56cbcdaec"
+dependencies = [
+ "smallvec",
 ]
 
 [[package]]
@@ -1482,11 +1491,36 @@ version = "0.2.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4603d3033e49e2b0e31229fcab20a5d40089c607d975cd9c80551dc69eed9102"
 dependencies = [
- "jiff-static",
+ "jiff-static 0.2.28",
  "log",
  "portable-atomic",
  "portable-atomic-util",
  "serde_core",
+]
+
+[[package]]
+name = "jiff"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
+dependencies = [
+ "jiff-core",
+ "jiff-static 1.1.1",
+ "jiff-tzdb-platform",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+ "windows-link",
+]
+
+[[package]]
+name = "jiff-core"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
+dependencies = [
+ "log",
 ]
 
 [[package]]
@@ -1498,6 +1532,33 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.117",
+]
+
+[[package]]
+name = "jiff-static"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
+dependencies = [
+ "jiff-core",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "jiff-tzdb"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "12e71a1b68a875a44a33bb7a1dd84392cb77145a3367a552a3cfe6a4f5cf3afc"
+
+[[package]]
+name = "jiff-tzdb-platform"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc65b284afcfa8f6cf189c7274c805505314a7ab975c60e1f548bff56525420e"
+dependencies = [
+ "jiff-tzdb",
 ]
 
 [[package]]
@@ -1906,7 +1967,7 @@ dependencies = [
 [[package]]
 name = "proto-api"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "serde",
  "serde_json",
@@ -1915,7 +1976,7 @@ dependencies = [
 [[package]]
 name = "proto-bacnet"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1932,7 +1993,7 @@ dependencies = [
 [[package]]
 name = "proto-modbus"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1947,7 +2008,7 @@ dependencies = [
 [[package]]
 name = "proto-opcua"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "anyhow",
  "async-opcua",
@@ -2172,7 +2233,7 @@ checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
 [[package]]
 name = "republish-core"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2465,16 +2526,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde_yaml"
-version = "0.9.34+deprecated"
+name = "serde_yaml_bw"
+version = "2.5.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a8b1a1a2ebf674015cc02edccce75287f1a0130d394307b36743c2f5d504b47"
+checksum = "0c13c4d01d9dbfac2bedfe2feaa1b423593b75b012b5b6c926d3cbcfbc381657"
 dependencies = [
+ "base64",
+ "granit-parser",
  "indexmap",
  "itoa",
- "ryu",
+ "libyaml-rs",
+ "num-traits",
  "serde",
- "unsafe-libyaml",
+ "zmij",
 ]
 
 [[package]]
@@ -2581,12 +2645,12 @@ dependencies = [
 [[package]]
 name = "sim-core"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "anyhow",
  "async-trait",
- "chrono",
  "crossterm",
+ "jiff 1.1.1",
  "log",
  "proto-api",
  "rand 0.8.6",
@@ -2594,7 +2658,7 @@ dependencies = [
  "republish-core",
  "serde",
  "serde_json",
- "serde_yaml",
+ "serde_yaml_bw",
  "tokio",
  "tokio-util",
 ]
@@ -3066,12 +3130,6 @@ name = "unicode-xid"
 version = "0.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
-
-[[package]]
-name = "unsafe-libyaml"
-version = "0.2.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "673aac59facbab8a9007c7f6108d11f63b603f7cabff99fabf650fea5c32b861"
 
 [[package]]
 name = "untrusted"
